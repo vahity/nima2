@@ -1,0 +1,31 @@
+{% extends 'media_portal/base.html' %}
+{% block content %}
+<h2 class="mb-3">{{ content.title }}</h2>
+<p>{{ content.description }}</p>
+<p>ژانرها: {{ content.genres }}</p>
+<p>امتیاز میانگین: {{ avg_rating }}</p>
+
+{% if content.content_type == 'series' %}
+    <h4 class="mt-4">قسمت‌ها</h4>
+    <ul class="list-group mb-3">
+        {% for ep in episodes %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ ep.title }}
+                <span class="badge bg-secondary">فصل {{ ep.season }} / قسمت {{ ep.episode_number }}</span>
+            </li>
+        {% empty %}
+            <li class="list-group-item">قسمتی ثبت نشده است.</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if user.is_authenticated %}
+    <form method="post" class="card p-3">
+        {% csrf_token %}
+        {{ rating_form.as_p }}
+        <button class="btn btn-success">ثبت امتیاز</button>
+    </form>
+{% else %}
+    <p>برای ثبت امتیاز وارد شوید.</p>
+{% endif %}
+{% endblock %}

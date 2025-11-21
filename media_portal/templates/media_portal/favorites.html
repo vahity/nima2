@@ -1,0 +1,34 @@
+{% extends 'media_portal/base.html' %}
+{% load media_extras %}
+{% block content %}
+<h2 class="mb-3">علاقه‌مندی‌ها</h2>
+<ul class="list-group">
+    {% for fav in favorites %}
+        <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ fav.content.title }}</strong>
+                    <p class="mb-1 text-muted">{{ fav.content.get_content_type_display }}</p>
+                </div>
+                <form method="post" class="d-flex align-items-center gap-2">
+                    {% csrf_token %}
+                    <input type="hidden" name="content_id" value="{{ fav.content.id }}" />
+                    {% with settings=settings_map|get_item:fav.content.id %}
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="auto_download_enabled" {% if settings and settings.auto_download_enabled %}checked{% endif %}>
+                            <label class="form-check-label">دانلود خودکار</label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" name="sms_enabled" {% if settings and settings.sms_enabled %}checked{% endif %}>
+                            <label class="form-check-label">SMS</label>
+                        </div>
+                    {% endwith %}
+                    <button class="btn btn-primary">ذخیره</button>
+                </form>
+            </div>
+        </li>
+    {% empty %}
+        <li class="list-group-item">موردی یافت نشد.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

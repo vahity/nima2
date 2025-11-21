@@ -1,0 +1,20 @@
+{% extends 'media_portal/base.html' %}
+{% block content %}
+<h1 class="mb-4">کتابخانه</h1>
+<div class="row">
+    {% for item in contents %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.title }}</h5>
+                    <p class="card-text">{{ item.description|truncatewords:20 }}</p>
+                    <p class="text-muted">نوع: {{ item.get_content_type_display }}</p>
+                    <a class="btn btn-primary" href="{% url 'media_portal:content_detail' item.slug %}">مشاهده</a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>محتوایی ثبت نشده است.</p>
+    {% endfor %}
+</div>
+{% endblock %}
