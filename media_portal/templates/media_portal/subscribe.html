@@ -1,0 +1,18 @@
+{% extends 'media_portal/base.html' %}
+{% block content %}
+<h2 class="mb-3">خرید اشتراک</h2>
+<form method="post" class="card p-3">
+    {% csrf_token %}
+    <div class="list-group mb-3">
+        {% for plan in plans %}
+            <label class="list-group-item">
+                <input type="radio" name="plan_id" value="{{ plan.id }}" required>
+                {{ plan.name }} - {{ plan.duration_days }} روز - {{ plan.price }} تومان
+            </label>
+        {% empty %}
+            <p>پلنی ثبت نشده است.</p>
+        {% endfor %}
+    </div>
+    <button class="btn btn-success">پرداخت تستی و فعال‌سازی</button>
+</form>
+{% endblock %}
