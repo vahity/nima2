@@ -1,0 +1,86 @@
+[
+  {
+    "model": "media_portal.subscriptionplan",
+    "pk": 1,
+    "fields": {
+      "name": "ماهانه",
+      "duration_days": 30,
+      "price": 50000,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.subscriptionplan",
+    "pk": 2,
+    "fields": {
+      "name": "سه ماهه",
+      "duration_days": 90,
+      "price": 120000,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.subscriptionplan",
+    "pk": 3,
+    "fields": {
+      "name": "یک ساله",
+      "duration_days": 365,
+      "price": 400000,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.content",
+    "pk": 1,
+    "fields": {
+      "title": "نمونه فیلم",
+      "slug": "sample-movie",
+      "description": "یک فیلم کوتاه برای تست.",
+      "content_type": "movie",
+      "genres": "درام",
+      "is_premium": false,
+      "cover_image_path": "",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.content",
+    "pk": 2,
+    "fields": {
+      "title": "نمونه سریال",
+      "slug": "sample-series",
+      "description": "سریال آزمایشی با دو قسمت.",
+      "content_type": "series",
+      "genres": "اکشن",
+      "is_premium": true,
+      "cover_image_path": "",
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.episode",
+    "pk": 1,
+    "fields": {
+      "content": 2,
+      "season": 1,
+      "episode_number": 1,
+      "title": "قسمت اول",
+      "video_path": "media/sample_series_ep1.mp4",
+      "release_date": "2024-01-02",
+      "created_at": "2024-01-02T00:00:00Z"
+    }
+  },
+  {
+    "model": "media_portal.episode",
+    "pk": 2,
+    "fields": {
+      "content": 2,
+      "season": 1,
+      "episode_number": 2,
+      "title": "قسمت دوم",
+      "video_path": "media/sample_series_ep2.mp4",
+      "release_date": "2024-01-03",
+      "created_at": "2024-01-03T00:00:00Z"
+    }
+  }
+]

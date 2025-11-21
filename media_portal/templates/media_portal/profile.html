@@ -1,0 +1,32 @@
+{% extends 'media_portal/base.html' %}
+{% block content %}
+<h2 class="mb-3">پروفایل</h2>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">اشتراک فعلی</h5>
+        {% if subscription %}
+            <p>پلن: {{ subscription.plan.name }}</p>
+            <p>وضعیت: {{ subscription.get_status_display }}</p>
+            <p>انقضا: {{ subscription.end_date }}</p>
+        {% else %}
+            <p>اشتراکی فعال نیست.</p>
+            <a class="btn btn-primary" href="{% url 'media_portal:subscribe' %}">خرید اشتراک</a>
+        {% endif %}
+    </div>
+</div>
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">آخرین وضعیت دانلود</h5>
+        <ul class="list-group">
+            {% for dl in downloads %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    {{ dl.episode.title }}
+                    <span class="badge bg-secondary">{{ dl.get_status_display }}</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item">دانلودی ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
